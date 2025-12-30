@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="./travel_recommendation.css">
+</head>
+<body>
+  
+  <nav>
+    <h1>Travel Fever</h1>
+    <ul>
+      <li><a href="./travel_recommendation.html" id="home">Home </a></li>
+      <li><a href="./travel_about.html" id="about">About Us </a></li>
+      <li><a href="./travel_contact.html" id="contact">Contact Us </a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Feel free to contact us to know more about your travel needs and consultations.</p>
+
+    <form id="contactForm">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div>
+        <label for="condition">Condition</label>
+        <input type="text" id="condition" name="condition" required>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Contact form submit handler
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(event) {
+      event.preventDefault(); // prevent page reload
+
+      // Collect form data (optional, could be sent to backend)
+      const formData = {
+        name: contactForm.name.value.trim(),
+        email: contactForm.email.value.trim(),
+        condition: contactForm.condition.value.trim(),
+        message: contactForm.message.value.trim()
+      };
+
+      // Simple alert for feedback
+      alert(`Thank you, ${formData.name}, for contacting us! We will respond to ${formData.email} soon.`);
+
+      // Clear form after submission
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
